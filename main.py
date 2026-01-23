@@ -11,25 +11,30 @@ else:
     account = BankAccount(name)
 
 while True:
-    show_menu()
-    choice = input("Enter you choice number: ")
+    try:
+        show_menu()
+        choice = input("Enter you choice number: ")
 
-    if choice == "1":
-        amt = int(input("Enter amount to deposite: "))
-        account.deposite(amt)
+        if choice == "1":
+            amt = int(input("Enter amount to deposite: "))
+            account.deposite(amt)
 
-    elif choice == "2":
-        amt = int(input("Enter amount to withdraw: "))
-        account.withdraw(amt)
+        elif choice == "2":
+            amt = int(input("Enter amount to withdraw: "))
+            account.withdraw(amt)
 
-    elif choice == "3":
-        print(f"Balance: {account.get_balance()}")
+
+        elif choice == "3":
+            print(f"Balance: {account.get_balance()}")
+        
+        elif choice == "4":
+            print("thank you for using the bank app")
+            break
+
+        else: print("Invalid choice")
     
-    elif choice == "4":
-        print("thank you for using the bank app")
-        break
-
-    else: print("Invalid choice")
+    except ValueError as e:
+        print("Error: ",e)
 
     
     

@@ -1,24 +1,24 @@
-class BankAccount():
+from account_base import Account
 
-    def __init__(self,name,balance=0):
-        self.name = name
-        self.__balance = balance
-
+class BankAccount(Account):
 
     def deposite(self,amount):
-        if amount > 0:
-            self.__balance += amount
-            print(f"deposite successfully completed")
-        else:
-            print(f"Invalid input")
+        if amount <= 0:
+            raise ValueError("Deposite amount must be positive")
+
+        self._balance += amount
+        print(f"deposite successfully completed")
+        
 
     def withdraw(self,amount):
-        if amount <= self.__balance:
-            self.__balance -= amount
-            print(f"successfully withdraw amount: {amount}")\
+
+        if amount >= self._balance:
+            raise ValueError("Insufficient Balance")
+        if amount <= 0:
+            raise ValueError("withdraw amount must be in postive") 
         
-        else: print(f"Insufficient Balance")
+        self._balance -= amount
+        print(f"successfully withdraw amount: {amount}")\
+        
 
-    def get_balance(self):
-        return self.__balance
-
+   
